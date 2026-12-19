@@ -4320,3 +4320,77 @@ html.video-modal-open {
   overflow: visible;
   -webkit-line-clamp: unset;
 }
+
+/* 2026-12 デザイン修正：スマホで実作品を早く見せる／押しやすさ／カードの高さをそろえる */
+.hero-works {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .hero-works {
+    display: block;
+    margin-top: 22px;
+  }
+
+  .hero-works-label {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0b4a44;
+  }
+
+  .hero-works-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hero-work.video-poster {
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+  }
+
+  .hero-work.video-poster::before {
+    background: linear-gradient(180deg, rgba(6, 31, 31, 0) 55%, rgba(6, 31, 31, 0.78) 100%);
+  }
+
+  .hero-work .hero-work-name {
+    position: absolute;
+    z-index: 2;
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  /* 文字リンクの見た目は変えず、指で押せる範囲だけ上下に広げる（目安44px） */
+  .hero-actions .button.secondary,
+  .works-next-link,
+  .offer-inline-link,
+  .offer-process-link,
+  .light-button {
+    position: relative;
+  }
+
+  .hero-actions .button.secondary::after,
+  .works-next-link::after,
+  .offer-inline-link::after,
+  .offer-process-link::after,
+  .light-button::after {
+    position: absolute;
+    inset: -10px -4px;
+    content: "";
+  }
+
+  /* ニセコのカードも、ほかのカードと同じく説明を2行で省略 */
+  .works.portfolio-mobile-ready .portfolio-group-pr .portfolio-grid > .portfolio-item > .featured-work-copy > p:not(.work-label) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
