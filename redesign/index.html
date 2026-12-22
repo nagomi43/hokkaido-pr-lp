@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【デザイン案】お店の写真から15秒のPR動画｜Nagomi AI Studio</title>
+<link rel="icon" type="image/webp" href="../assets/su-san-icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{--snow:#f1f6f7;--white:#fff;--ink:#14292b;--sub:#4a5f61;--forest:#0b4945;--line:#c9d8d9;--cat:#f59a3c;--cat-deep:#e0801c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:900;line-height:1.35;letter-spacing:.01em;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(26px,3.4vw,38px)}
+p{word-break:auto-phrase}
+:focus-visible{outline:3px solid var(--cat-deep);outline-offset:3px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,96px)}
+.lead{margin-top:12px;color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;border:0;border-radius:10px;background:var(--cat);color:var(--ink);font-weight:900;font-size:18px;line-height:1.4;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--cat-deep)}
+
+.head{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:900;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{padding-block:10px;font-weight:700;font-size:15px;text-decoration:none}
+.head .btn{min-height:44px;padding:6px 18px;font-size:15px}
+
+.hero{background:var(--snow)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:20px 56px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(33px,4.7vw,56px)}
+.hero-text{align-self:end}
+.hero-text p{margin-top:16px;font-size:17px;color:var(--sub)}
+.hero-act{align-self:start}
+.hero-act .btn{width:min(100%,400px);min-height:64px;font-size:19px}
+.hero-act small{display:block;margin-top:10px;font-size:14px;line-height:1.7;color:var(--sub)}
+.stage{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:12px;align-items:center}
+.play{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--forest);cursor:pointer;font:inherit;color:#fff;text-align:left}
+.play img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.play::after{content:"";position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(20,41,43,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14 11l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E")}
+
+.facts{background:var(--forest);color:#fff}
+.facts ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts li{padding:20px 12px;text-align:center;font-size:14px;line-height:1.5}
+.facts li+li{border-left:1px solid rgba(255,255,255,.22)}
+.facts b{display:block;font-size:22px;font-weight:900}
+
+.trades{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
+.trades button{min-height:48px;padding:6px 20px;border:2px solid var(--forest);border-radius:999px;background:#fff;color:var(--forest);font-weight:700;font-size:16px;line-height:1.4;font-family:inherit;cursor:pointer}
+.trades button[aria-pressed=true]{background:var(--forest);color:#fff}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.works li[hidden]{display:none}
+.works h3{margin-top:12px;font-size:17px;font-weight:700;line-height:1.5}
+.works p{font-size:14px;line-height:1.6;color:var(--sub)}
+.works .real{color:var(--forest);font-weight:900}
+
+.price{background:var(--snow)}
+.price .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 64px;align-items:center}
+.sum{margin-top:18px;font-weight:900;font-size:19px;line-height:1.3}
+.sum b{font-size:clamp(50px,6.6vw,76px);letter-spacing:-.02em}
+.incl{background:#fff;border-radius:10px;padding:10px 26px}
+.incl li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-weight:700}
+.incl li+li{border-top:1px solid var(--line)}
+.incl span{color:var(--sub);font-weight:500;text-align:right}
+
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px}
+.steps li{counter-increment:s;padding-top:18px;border-top:4px solid var(--forest)}
+.steps li:first-child,.steps li:nth-child(2){border-color:var(--cat)}
+.steps h3{font-size:19px;font-weight:900;line-height:1.45}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:6px;font-size:15px;color:var(--sub)}
+.steps em{display:inline-block;margin-top:10px;font-style:normal;font-weight:900;font-size:14px}
+
+.who{background:var(--forest);color:#fff}
+.who .wrap{display:grid;grid-template-columns:190px 1fr;gap:44px;align-items:center}
+.who img{width:190px;height:190px;border-radius:50%}
+.who p{margin-top:14px;max-width:40em}
+.who a{display:inline-block;padding-block:8px}
+.who details{margin-top:14px}
+.who summary{padding-block:10px;font-weight:700;cursor:pointer}
+.who details li{font-size:14px;line-height:1.9}
+
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:18px 0;font-weight:700;font-size:17px;line-height:1.6;cursor:pointer}
+.faq details p{padding:0 0 20px;color:var(--sub);max-width:44em}
+.faq h2{margin-bottom:18px}
+
+.ask{background:var(--snow)}
+.ask .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 64px;align-items:start}
+form{background:#fff;border-radius:10px;padding:28px;display:grid;gap:20px}
+label{display:block;font-weight:700;line-height:1.6}
+label small{font-weight:500;color:var(--sub);font-size:14px}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #7d9596;border-radius:8px;font-weight:500;font-size:16px;line-height:1.6;font-family:inherit;color:var(--ink);background:#fff}
+form .note{font-size:14px;line-height:1.7;color:var(--sub)}
+#done{padding:16px;border-radius:8px;background:var(--snow);font-size:15px}
+#done button{margin-top:10px;min-height:44px;padding:6px 16px;border:2px solid var(--forest);border-radius:8px;background:#fff;color:var(--forest);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.other{margin-top:22px;font-size:15px}
+.other a{display:inline-block;padding-block:9px;margin-right:18px;font-weight:700}
+
+footer{padding:26px 0 40px;font-size:14px;color:var(--sub);text-align:center}
+.bar{display:none}
+dialog{width:min(420px,100% - 24px);max-height:94dvh;padding:14px;border:0;border-radius:12px;background:var(--ink);color:#fff}
+dialog::backdrop{background:rgba(8,24,25,.82)}
+dialog iframe{display:block;width:100%;aspect-ratio:9/16;max-height:70dvh;border:0;border-radius:6px;background:#000}
+dialog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;line-height:1.4}
+dialog .x{min-width:72px;min-height:44px;border:0;background:none;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
+
+@media(max-width:760px){
+  .head nav a:not(.btn){display:none}
+  .head .wrap{min-height:58px}
+  .brand{font-size:15px}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-block:26px 36px}
+  .hero-text,.hero-act{align-self:auto}
+  .hero-text p{margin-top:10px;font-size:16px;line-height:1.7}
+  .stage{gap:8px}
+  .stage .play::after{right:6px;top:6px;transform:scale(.85)}
+  .hero-act .btn{width:100%}
+  .facts ul{grid-template-columns:1fr 1fr}
+  .facts li{padding:14px 8px}
+  .facts li:nth-child(3){border-left:0}
+  .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
+  .works{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .works h3{font-size:16px}
+  .price .wrap,.ask .wrap{grid-template-columns:1fr}
+  .incl{padding:6px 18px}
+  .steps{grid-template-columns:1fr;gap:20px}
+  .who .wrap{grid-template-columns:1fr;gap:18px}
+  .who img{width:104px;height:104px}
+  form{padding:20px 16px}
+  .bar{position:fixed;z-index:6;left:0;right:0;bottom:0;display:block;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transition:transform .2s}
+  .bar.off{transform:translateY(110%);visibility:hidden}
+  .bar .btn{min-height:52px;font-size:17px}
+  footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <a class="brand" href="#top"><img src="../assets/su-san-icon.webp" alt="" width="38" height="38">Nagomi AI Studio</a>
+  <nav aria-label="主要メニュー"><a href="#works">作品</a><a href="#price">料金</a><a href="#flow">進め方</a><a class="btn" href="#ask">無料で見本を頼む</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>お店の写真から、15秒のPR動画をつくります。</h1>
+    <p>撮影も、企画の準備もいりません。北海道千歳市から、全国のお店・宿・商品に対応しています。</p>
+  </div>
+  <div class="stage" aria-label="作品を再生">
+    <button class="play" data-v="nf3KxRh37Os" data-t="炭火・炉端料理店 YUKIBI" aria-label="飲食店PR YUKIBIを再生"><img src="../assets/work-yukibi.webp" alt="" width="405" height="720"></button>
+    <button class="play" data-v="V5X1F1sA6D0" data-t="ニセコカントリーファーム" aria-label="ニセコカントリーファームのPR動画を再生"><img src="../assets/work-niseko-farm.webp" alt="" width="405" height="720"></button>
+    <button class="play" data-v="7ENKh6PvxFY" data-t="ニセコ・コンドミニアム" aria-label="宿泊施設PR ニセコ・コンドミニアムを再生"><img src="../assets/work-niseko-condo.webp" alt="" width="405" height="720"></button>
+  </div>
+  <div class="hero-act">
+    <a class="btn" href="#ask">無料で10秒の見本を頼む</a>
+    <small>毎月3社まで。見本を見てから、頼むかどうかを決められます。</small>
+  </div>
+</div></section>
+
+<div class="facts"><ul class="wrap">
+  <li><b>3万円〜</b>15秒・税込</li><li><b>撮影なし</b>写真とロゴでOK</li><li><b>最短2週間</b>構成が決まってから</li><li><b>受賞17件</b>グランプリ1件ほか</li>
+</ul></div>
+
+<section class="band" id="works"><div class="wrap">
+  <h2>あなたのお店に近い動画を見る</h2>
+  <div class="trades" role="group" aria-label="業種で絞り込む">
+    <button aria-pressed="true" data-f="all">すべて</button><button aria-pressed="false" data-f="food">食べもの・飲みもの</button><button aria-pressed="false" data-f="stay">宿・観光</button><button aria-pressed="false" data-f="shop">お店</button><button aria-pressed="false" data-f="goods">商品・ギフト</button>
+  </div>
+  <ul class="works" id="list">
+    <li data-c="stay"><button class="play" data-v="V5X1F1sA6D0" aria-label="ニセコカントリーファームを再生"><img src="../assets/work-niseko-farm.webp" alt="" loading="lazy"></button><h3>ニセコカントリーファーム</h3><p><span class="real">ご依頼いただいた動画</span><br>乗馬体験を海外のお客様へ</p></li>
+    <li data-c="food shop"><button class="play" data-v="nf3KxRh37Os" aria-label="炭火・炉端料理店を再生"><img src="../assets/work-yukibi.webp" alt="" loading="lazy"></button><h3>炭火・炉端料理店</h3><p>自主制作<br>湯気と焼き上がりで食欲を伝える</p></li>
+    <li data-c="food goods"><button class="play" data-v="EEOHLHn0Hgg" aria-label="クラフトビールを再生"><img src="../assets/portfolio-craft-beer.webp" alt="" loading="lazy"></button><h3>クラフトビール</h3><p>自主制作<br>商品紹介・SNS広告向け</p></li>
+    <li data-c="stay"><button class="play" data-v="7ENKh6PvxFY" aria-label="ニセコの宿を再生"><img src="../assets/work-niseko-condo.webp" alt="" loading="lazy"></button><h3>ニセコの宿</h3><p>自主制作<br>雪山と滞在の時間を見せる</p></li>
+    <li data-c="food goods"><button class="play" data-v="0k8zrh2s-wc" aria-label="アイスクリームを再生"><img src="../assets/portfolio-ice.webp" alt="" loading="lazy"></button><h3>アイスクリーム</h3><p>自主制作<br>質感と、食べた瞬間の笑顔</p></li>
+    <li data-c="shop"><button class="play" data-v="y_1nlNqPuhk" aria-label="美容室を再生"><img src="../assets/portfolio-salon.webp" alt="" loading="lazy"></button><h3>美容室</h3><p>自主制作<br>来店から仕上がりまで</p></li>
+    <li data-c="goods"><button class="play" data-v="XIrgadBk3dY" aria-label="キャンドルギフトを再生"><img src="../assets/portfolio-candle.webp" alt="" loading="lazy"></button><h3>キャンドルギフト</h3><p>自主制作<br>贈りものの灯りを見せる</p></li>
+    <li data-c="goods"><button class="play" data-v="bysvxou0gu0" aria-label="ナイトセラムを再生"><img src="../assets/portfolio-yonagi.webp" alt="" loading="lazy"></button><h3>ナイトセラム</h3><p>自主制作<br>化粧品の質感と夜の時間</p></li>
+  </ul>
+</div></section>
+
+<section class="band price" id="price"><div class="wrap">
+  <div><h2>15秒の動画、1本の料金</h2><p class="sum"><b>3万円〜</b>（税込）</p><p class="lead">30秒・60秒は、内容をうかがってからお見積もりします。見積もりまで無料です。</p></div>
+  <ul class="incl"><li>企画・構成<span>一緒に考えます</span></li><li>BGM・テロップ<span>込み</span></li><li>修正<span>2回まで込み</span></li><li>納品<span>MP4（SNS・Webで使える形）</span></li></ul>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2>最初の2つは無料です</h2>
+  <ol class="steps">
+    <li><h3>お店のことを送る</h3><p>店名と、ホームページかSNSのURLだけで始められます。</p><em>無料</em></li>
+    <li><h3>10秒の見本を見る</h3><p>お店に合わせた短い見本を作ってお送りします。</p><em>無料・ここでやめてもOK</em></li>
+    <li><h3>15秒の本番を作る</h3><p>構成と金額にご納得いただいてから制作します。</p><em>3万円〜（税込）</em></li>
+    <li><h3>確認して受け取る</h3><p>完成前に見ていただき、修正してからお渡しします。</p><em>最短2週間</em></li>
+  </ol>
+</div></section>
+
+<section class="band who"><div class="wrap">
+  <img src="../assets/su-san-icon.webp" alt="制作者すーさんの似顔絵キャラクター" width="190" height="190">
+  <div><h2>つくる人：鈴木裕之（すーさん）</h2>
+  <p>千歳市でカイロプラクターをしながら、AI動画を制作しています。人の話を聞くのが本業なので、まだ言葉になっていないお店の良さから、一緒に探せます。</p>
+  <p><a href="https://www.flexclip.com/jp/campaign/hokkaido-tourism-video-challenge-2026.html" target="_blank" rel="noopener">2026北海道観光動画チャレンジ 特別協力・審査員</a></p>
+  <details><summary>主な受賞（全17件）</summary><ul>
+    <li>2025.11　Sozo美術館しらはまコンテスト グランプリ</li><li>2026.06　4K AI動画コンテスト 最優秀賞</li><li>2026.09　がんを知る日 in みなとみらい AI動画コンテスト 最優秀CM賞</li><li>2026.06　Lovart 実務デザインコンテスト 優秀賞</li><li>2026.12　2026AI私の漢字 ピックアップ賞</li></ul></details></div>
+</div></section>
+
+<section class="band faq"><div class="wrap">
+  <h2>よくある質問</h2>
+  <details open><summary>何を作るか決まっていなくても大丈夫ですか？</summary><p>大丈夫です。「商品をSNSで広げたい」くらいの段階から、一緒に考えます。</p></details>
+  <details><summary>用意するものはありますか？</summary><p>お店や商品の写真、ロゴ、伝えたい情報をご用意ください。撮影は必要ありません。</p></details>
+  <details><summary>AIの動画は、安っぽくなりませんか？</summary><p>伝える内容と見せる順番を先に固めてから作ります。完成前に必ず見ていただき、2回まで修正します。</p></details>
+  <details><summary>できた動画は広告にも使えますか？</summary><p>使いたい場所をうかがい、利用範囲と著作権の扱いをご依頼前に確認して決めます。</p></details>
+  <details><summary>北海道の外からも頼めますか？</summary><p>はい。打ち合わせはオンラインなので、全国から頼めます。</p></details>
+</div></section>
+
+<section class="band ask" id="ask"><div class="wrap">
+  <div><h2>10秒の見本を、無料でお作りします</h2><p class="lead">書くのは3つだけです。2営業日以内にメールでお返事します。動画の相談だけでも、ここから送れます。</p>
+  <p class="other">書くのが手間なときは<br><a href="https://x.com/su_nagomi" target="_blank" rel="noopener">XのDMで送る</a><a href="mailto:smilenagomi43@gmail.com">メールで送る</a></p></div>
+  <form id="f">
+    <label>お店・会社の名前<input name="n" required autocomplete="organization"></label>
+    <label>ホームページかSNSのURL<input name="u" required inputmode="url" autocomplete="url"></label>
+    <label>動画で見せたいもの <small>（決まっていなければ空欄で）</small><textarea name="w" rows="2"></textarea></label>
+    <button class="btn">メールで送る内容を作る</button>
+    <p class="note">メールアプリが開きます。内容を確かめて送信してください。</p>
+    <div id="done" role="status" hidden>メールアプリが開かないときは、内容をコピーして smilenagomi43@gmail.com へお送りください。<br><button type="button" id="copy">内容をコピーする</button></div>
+  </form>
+</div></section>
+</main>
+<footer>Nagomi AI Studio</footer>
+<div class="bar off"><a class="btn" href="#ask">無料で10秒の見本を頼む</a></div>
+<dialog aria-labelledby="vt"><div class="row"><span id="vt"></span><button class="x">閉じる</button></div><div id="vf"></div><a class="btn" href="#ask">こんな動画の見本を無料で頼む</a></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const dlg=$('dialog');
+$$('.play').forEach(b=>b.onclick=()=>{
+  $('#vt').textContent=b.dataset.t||b.closest('li').querySelector('h3').textContent;
+  const i=document.createElement('iframe');
+  i.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1&rel=0`;
+  i.allow='autoplay; encrypted-media; fullscreen';i.title=$('#vt').textContent;
+  $('#vf').replaceChildren(i);dlg.showModal();
+});
+dlg.addEventListener('close',()=>$('#vf').replaceChildren());
+$('.x').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$('dialog .btn').onclick=()=>dlg.close();
+$$('.trades button').forEach(b=>b.onclick=()=>{
+  $$('.trades button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#list li').forEach(l=>l.hidden=b.dataset.f!=='all'&&!l.dataset.c.split(' ').includes(b.dataset.f));
+});
+const seen=new Set([$('.hero')]);
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('.bar').classList.toggle('off',seen.size>0)});
+io.observe($('.hero'));io.observe($('#ask'));
+let text='';
+$('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+  text=`お店・会社の名前：${d.get('n')}\nURL：${d.get('u')}\n動画で見せたいもの：${d.get('w')||'まだ決まっていない'}\n`;
+  $('#done').hidden=false;
+  location.href='mailto:smilenagomi43@gmail.com?subject='+encodeURIComponent('10秒の見本の依頼')+'&body='+encodeURIComponent(text);
+};
+$('#copy').onclick=async e=>{await navigator.clipboard.writeText(text);e.target.textContent='コピーしました'};
+</script>
+</body>
+</html>
