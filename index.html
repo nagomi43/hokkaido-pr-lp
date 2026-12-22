@@ -78,9 +78,12 @@ p{word-break:auto-phrase}
 .trades button[aria-pressed=true]{background:var(--forest);color:#fff}
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
 .works li[hidden]{display:none}
+@media(min-width:1000px){#list{grid-template-columns:repeat(5,1fr);gap:26px 16px}#list h3{font-size:16px}}
 .works h3{margin-top:12px;font-size:17px;font-weight:700;line-height:1.5}
 .works p{font-size:14px;line-height:1.6;color:var(--sub)}
 .works .real{color:var(--forest);font-weight:900}
+.more summary{display:inline-block;padding:9px 12px 9px 0;color:var(--forest);font-size:14px;font-weight:700;line-height:1.6;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.works{align-items:start}
 .won{margin-top:52px;font-size:24px;font-weight:900;line-height:1.4}
 .won+.works{margin-top:20px}
 .wide .play img{aspect-ratio:16/9;transform:scale(1.02)}
@@ -218,25 +221,27 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 
 <section class="band" id="works"><div class="wrap">
   <h2>あなたのお店に近い動画を見る</h2>
+  <p class="lead">店舗、商品、道の駅、観光施設、イベントを、15秒・30秒・60秒の短尺動画に。AIアニメや実写風など、伝えたい魅力に合う表現をご提案します。</p>
   <div class="trades" role="group" aria-label="業種で絞り込む">
     <button aria-pressed="true" data-f="all">すべて</button><button aria-pressed="false" data-f="food">食べもの・飲みもの</button><button aria-pressed="false" data-f="stay">宿・観光</button><button aria-pressed="false" data-f="shop">お店</button><button aria-pressed="false" data-f="goods">商品・ギフト</button>
   </div>
   <ul class="works" id="list">
-    <li data-c="stay"><button class="play" data-v="V5X1F1sA6D0" aria-label="ニセコカントリーファームを再生"><img src="./assets/work-niseko-farm.webp" alt="" loading="lazy"></button><h3>ニセコカントリーファーム</h3><p><span class="real">ご依頼いただいた動画</span><br>乗馬体験を海外のお客様へ</p></li>
-    <li data-c="food shop"><button class="play" data-v="nf3KxRh37Os" aria-label="炭火・炉端料理店を再生"><img src="./assets/work-yukibi.webp" alt="" loading="lazy"></button><h3>炭火・炉端料理店</h3><p>自主制作<br>湯気と焼き上がりで食欲を伝える</p></li>
-    <li data-c="food goods"><button class="play" data-v="EEOHLHn0Hgg" aria-label="クラフトビールを再生"><img src="./assets/portfolio-craft-beer.webp" alt="" loading="lazy"></button><h3>クラフトビール</h3><p>自主制作<br>商品紹介・SNS広告向け</p></li>
-    <li data-c="stay"><button class="play" data-v="7ENKh6PvxFY" aria-label="ニセコの宿を再生"><img src="./assets/work-niseko-condo.webp" alt="" loading="lazy"></button><h3>ニセコの宿</h3><p>自主制作<br>雪山と滞在の時間を見せる</p></li>
-    <li data-c="food goods"><button class="play" data-v="0k8zrh2s-wc" aria-label="アイスクリームを再生"><img src="./assets/portfolio-ice.webp" alt="" loading="lazy"></button><h3>アイスクリーム</h3><p>自主制作<br>質感と、食べた瞬間の笑顔</p></li>
-    <li data-c="shop"><button class="play" data-v="y_1nlNqPuhk" aria-label="美容室を再生"><img src="./assets/portfolio-salon.webp" alt="" loading="lazy"></button><h3>美容室</h3><p>自主制作<br>来店から仕上がりまで</p></li>
-    <li data-c="goods"><button class="play" data-v="XIrgadBk3dY" aria-label="キャンドルギフトを再生"><img src="./assets/portfolio-candle.webp" alt="" loading="lazy"></button><h3>キャンドルギフト</h3><p>自主制作<br>贈りものの灯りを見せる</p></li>
-    <li data-c="goods"><button class="play" data-v="bysvxou0gu0" aria-label="ナイトセラムを再生"><img src="./assets/portfolio-yonagi.webp" alt="" loading="lazy"></button><h3>ナイトセラム</h3><p>自主制作<br>化粧品の質感と夜の時間</p></li>
+    <li data-c="stay"><button class="play" data-v="V5X1F1sA6D0" aria-label="ニセコカントリーファームを再生"><img src="./assets/work-niseko-farm.webp" alt="" loading="lazy"></button><h3>ニセコカントリーファーム</h3><p><span class="real">ご依頼いただいた動画</span><br>乗馬体験を海外のお客様へ</p><details class="more"><summary>くわしく</summary><p>乗馬体験施設の魅力を海外のお客様に届けるため、英語で伝わる構成を工夫したPR動画です。</p></details></li>
+    <li data-c="food shop"><button class="play" data-v="nf3KxRh37Os" aria-label="炭火・炉端料理店を再生"><img src="./assets/work-yukibi.webp" alt="" loading="lazy"></button><h3>炭火・炉端料理店</h3><p>自主制作<br>湯気と焼き上がりで食欲を伝える</p><details class="more"><summary>くわしく</summary><p>炎、湯気、焼き上がる北海道食材の質感を近距離で見せ、店の世界観と食欲を伝える縦型ショートの飲食店PRコンセプトです。</p></details></li>
+    <li data-c="food goods"><button class="play" data-v="EEOHLHn0Hgg" aria-label="クラフトビールを再生"><img src="./assets/portfolio-craft-beer.webp" alt="" loading="lazy"></button><h3>クラフトビール</h3><p>自主制作<br>商品紹介・SNS広告向け</p><details class="more"><summary>くわしく</summary><p>夕暮れの店内で味わう一杯を、泡や色合いの質感とともに描いた15秒の実写風AI映像サンプルです。<br>想定用途：商品紹介・SNS広告<br>担当範囲：AI映像制作・編集</p></details></li>
+    <li data-c="stay"><button class="play" data-v="7ENKh6PvxFY" aria-label="ニセコの宿を再生"><img src="./assets/work-niseko-condo.webp" alt="" loading="lazy"></button><h3>ニセコの宿</h3><p>自主制作<br>雪山と滞在の時間を見せる</p><details class="more"><summary>くわしく</summary><p>ニセコの雪山と滞在時間をつなぎ、「雪まで日常になる」という体験価値を伝える縦型ショートの宿泊施設PRコンセプトです。</p></details></li>
+    <li data-c="food goods"><button class="play" data-v="0k8zrh2s-wc" aria-label="アイスクリームを再生"><img src="./assets/portfolio-ice.webp" alt="" loading="lazy"></button><h3>アイスクリーム</h3><p>自主制作<br>質感と、食べた瞬間の笑顔</p><details class="more"><summary>くわしく</summary><p>おいしそうな質感と、食べた瞬間の笑顔を描いた実写風AI映像のサンプルです。<br>想定用途：商品紹介・SNS広告<br>担当範囲：AI映像制作・編集</p></details></li>
+    <li data-c="shop"><button class="play" data-v="y_1nlNqPuhk" aria-label="美容室を再生"><img src="./assets/portfolio-salon.webp" alt="" loading="lazy"></button><h3>美容室</h3><p>自主制作<br>来店から仕上がりまで</p><details class="more"><summary>くわしく</summary><p>来店からカット、仕上がりまでを描いた実写風AI映像です。実際の施術事例ではありません。<br>想定用途：店舗紹介・SNS投稿<br>担当範囲：AI映像制作・編集</p></details></li>
+    <li data-c="goods"><button class="play" data-v="XIrgadBk3dY" aria-label="キャンドルギフトを再生"><img src="./assets/portfolio-candle.webp" alt="" loading="lazy"></button><h3>キャンドルギフト</h3><p>自主制作<br>贈りものの灯りを見せる</p><details class="more"><summary>くわしく</summary><p>雪の夜の窓辺とキャンドルの灯りで、ハンドメイド雑貨を贈りものとして見せる縦型PR動画のサンプルです。<br>想定用途：商品紹介・ギフト訴求<br>担当範囲：AI映像制作・編集</p></details></li>
+    <li data-c="goods"><button class="play" data-v="bysvxou0gu0" aria-label="ナイトセラムを再生"><img src="./assets/portfolio-yonagi.webp" alt="" loading="lazy"></button><h3>ナイトセラム</h3><p>自主制作<br>化粧品の質感と夜の時間</p><details class="more"><summary>くわしく</summary><p>美容液の質感と夜のスキンケアのひとときを、落ち着いた実写風AI映像で表現しました。<br>想定用途：商品紹介・ブランド広告<br>担当範囲：AI映像制作・編集</p></details></li>
+    <li data-c="shop goods"><button class="play" data-v="tu_FYuuIVx0" aria-label="原宿系ファッションCMを再生"><img src="./assets/portfolio-harajuku.webp" alt="" loading="lazy"></button><h3>原宿系ファッションCM</h3><p>自主制作<br>架空ブランドの世界観を見せる</p><details class="more"><summary>くわしく</summary><p>「KAWAII IS POWER」の世界観を、色彩とスタイリングで見せる縦型ファッションCMのコンセプトです。</p></details></li>
   </ul>
   <h3 class="won" id="won">コンテストの受賞作品</h3>
   <ul class="works wide">
-    <li><button class="play" data-v="fDWOk1KYzmw" aria-label="Sozo美術館しらはまコンテスト グランプリ作品を再生"><img src="./assets/portfolio-sozo.jpg" alt="" loading="lazy"></button><b>グランプリ</b><h3>Sozo美術館<wbr><span style="white-space:nowrap">しらはまコンテスト</span></h3><p>2025年11月</p></li>
-    <li><button class="play" data-v="_4gfQ5oM2hg" data-land aria-label="Lovart 実務デザインコンテスト 優秀賞作品を再生"><img src="./assets/portfolio-lovart.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>Lovart 実務デザインコンテスト</h3><p>2026年6月</p></li>
-    <li><button class="play" data-v="-F3uJQILdcw" data-land aria-label="DomoAI 夏のクリエイティブチャレンジ 優秀賞作品を再生"><img src="./assets/portfolio-domoai-summer.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>DomoAI 夏のクリエイティブチャレンジ</h3><p>2026年8月</p></li>
-    <li><button class="play" data-v="xV6AlIP2ku0" data-land aria-label="Seedance 2.5 One Shot Challenge 入賞作品を再生"><img src="./assets/portfolio-renoise-crop.webp" alt="" loading="lazy"></button><b>入賞</b><h3>Seedance 2.5 One Shot Challenge</h3><p>2026年8月</p></li>
+    <li><button class="play" data-v="fDWOk1KYzmw" aria-label="Sozo美術館しらはまコンテスト グランプリ作品を再生"><img src="./assets/portfolio-sozo.jpg" alt="" loading="lazy"></button><b>グランプリ</b><h3>Sozo美術館<wbr><span style="white-space:nowrap">しらはまコンテスト</span></h3><p>2025年11月</p><details class="more"><summary>くわしく</summary><p>短尺でも世界観と物語が伝わる、AI映像表現のグランプリ作品です。</p></details></li>
+    <li><button class="play" data-v="_4gfQ5oM2hg" data-land aria-label="Lovart 実務デザインコンテスト 優秀賞作品を再生"><img src="./assets/portfolio-lovart.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>Lovart 実務デザインコンテスト</h3><p>2026年6月</p><details class="more"><summary>くわしく</summary><p>実務を想定した構成と、情報を見せるデザイン提案が評価された優秀賞作品です。</p></details></li>
+    <li><button class="play" data-v="-F3uJQILdcw" data-land aria-label="DomoAI 夏のクリエイティブチャレンジ 優秀賞作品を再生"><img src="./assets/portfolio-domoai-summer.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>DomoAI 夏のクリエイティブチャレンジ</h3><p>2026年8月</p><details class="more"><summary>くわしく</summary><p>DomoAI夏のクリエイティブチャレンジの優秀賞作品、架空の夏ファッションCM「SUMMER MODE」です。</p></details></li>
+    <li><button class="play" data-v="xV6AlIP2ku0" data-land aria-label="Seedance 2.5 One Shot Challenge 入賞作品を再生"><img src="./assets/portfolio-renoise-crop.webp" alt="" loading="lazy"></button><b>入賞</b><h3>Seedance 2.5 One Shot Challenge</h3><p>2026年8月</p><details class="more"><summary>くわしく</summary><p>RenoiseのSeedance 2.5 One Shot Challengeに入賞した、架空のヘッドホンPR広告です。</p></details></li>
   </ul>
 </div></section>
 
@@ -262,11 +267,15 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 
 <section class="band faq"><div class="wrap">
   <h2>よくある質問</h2>
-  <details open><summary>何を作るか決まっていなくても大丈夫ですか？</summary><p>大丈夫です。「商品をSNSで広げたい」くらいの段階から、一緒に考えます。</p></details>
-  <details><summary>用意するものはありますか？</summary><p>お店や商品の写真、ロゴ、伝えたい情報をご用意ください。撮影は必要ありません。</p></details>
-  <details><summary>AIの動画は、安っぽくなりませんか？</summary><p>伝える内容と見せる順番を先に固めてから作ります。完成前に必ず見ていただき、2回まで修正します。</p></details>
-  <details><summary>できた動画は広告にも使えますか？</summary><p>使いたい場所をうかがい、利用範囲と著作権の扱いをご依頼前に確認して決めます。</p></details>
-  <details><summary>北海道の外からも頼めますか？</summary><p>はい。打ち合わせはオンラインなので、全国から頼めます。</p></details>
+  <details open><summary>まだ制作内容が決まっていなくても相談できますか？</summary><p>「商品をSNSで広げたい」「地域の魅力を動画にしたい」といった段階からご相談いただけます。</p></details>
+  <details><summary>料金はいくらからですか？</summary><p>15秒の動画で3万円〜（税込）です。30秒・60秒は、内容・構成に応じて個別にお見積もりします。ご相談は無料です。</p></details>
+  <details><summary>こちらで用意するものはありますか？</summary><p>撮影は必要ありません。お店や商品の写真、ロゴ、伝えたい情報など、お手持ちの素材をご用意ください。それをもとに企画・構成を組み立てて制作します。</p></details>
+  <details><summary>北海道以外からも依頼できますか？</summary><p>はい。打ち合わせはオンラインで行うので、地域に関係なくご依頼いただけます。</p></details>
+  <details><summary>AIで作った動画は、安っぽくなりませんか？</summary><p>いきなり生成せず、伝える内容と見せる順番を企画・構成で固めてから制作します。AI動画・デザインのコンテストで17件の受賞・入賞実績があり、完成前に内容をご確認いただけます（修正2回まで）。</p></details>
+  <details><summary>動画はどのくらいの長さに対応していますか？</summary><p>15秒・30秒・60秒の短尺PR動画に対応しています。用途に合わせて構成をご提案します。</p></details>
+  <details><summary>SNS以外にも活用できますか？</summary><p>Webサイト、チラシ、イベント告知など、地域や店舗の発信に合わせて展開できます。</p></details>
+  <details><summary>納品した動画は、広告などに使えますか？</summary><p>利用範囲・著作権の扱い・実績掲載の可否は、ご依頼前に案件ごとに確認して決めます。SNS広告など使いたい場所があれば、ご相談時にお知らせください。</p></details>
+  <details><summary>相談フォームには何を書けばよいですか？</summary><p>お店・会社の名前、お名前、メールアドレス、動画で見せたいものをご記入ください。ホームページやSNSのURLは、なければ空欄で大丈夫です。見せたいものは「まだ決まっていない」でもかまいません。</p></details>
 </div></section>
 
 <section class="band price" id="price"><div class="wrap" id="offer">
