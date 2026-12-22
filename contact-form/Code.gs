@@ -7,7 +7,7 @@
  * スクリプト プロパティに TURNSTILE_SECRET を入れておくこと。コードには書かない。
  * デプロイ設定: 次のユーザーとして実行=自分 / アクセスできるユーザー=全員
  */
-const HOSTS = ['hokkaido-pr-lp.pages.dev'];
+const HOST = 'hokkaido-pr-lp.pages.dev'; // 公開前の確認用ページ（◯◯.hokkaido-pr-lp.pages.dev）も受け付ける
 const LIMITS = { shop: 100, name: 100, email: 254, url: 500, want: 3000 };
 
 function doPost(e) {
@@ -87,7 +87,8 @@ function isHuman_(token) {
     muteHttpExceptions: true,
   });
   const result = JSON.parse(res.getContentText());
-  return result.success === true && HOSTS.indexOf(result.hostname) !== -1;
+  const host = String(result.hostname || '');
+  return result.success === true && (host === HOST || host.endsWith('.' + HOST));
 }
 
 function reply_(body) {
