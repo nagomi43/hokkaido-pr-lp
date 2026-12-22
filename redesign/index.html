@@ -41,6 +41,11 @@ p{word-break:auto-phrase}
 .hero h1{font-size:clamp(33px,4.7vw,56px)}
 .hero-text{align-self:end}
 .hero-text p{margin-top:16px;font-size:17px;color:var(--sub)}
+.award{display:flex;align-items:center;gap:20px;margin-top:22px;padding:16px 22px;border-radius:10px;background:var(--forest);color:#fff;text-decoration:none}
+.award b{flex:none;font-size:76px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--cat)}
+.award small{font-size:.36em;letter-spacing:0}
+.award span{font-size:15px;line-height:1.6;word-break:auto-phrase}
+.award strong{display:block;font-size:19px;font-weight:900;line-height:1.45}
 .hero-act{align-self:start}
 .hero-act .btn{width:min(100%,400px);min-height:64px;font-size:19px}
 .hero-act small{display:block;margin-top:10px;font-size:14px;line-height:1.7;color:var(--sub)}
@@ -49,10 +54,10 @@ p{word-break:auto-phrase}
 .play img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .play::after{content:"";position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(20,41,43,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14 11l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E")}
 
-.facts{background:var(--forest);color:#fff}
-.facts ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts{background:#fff;border-bottom:1px solid var(--line)}
+.facts ul{display:grid;grid-template-columns:repeat(3,1fr)}
 .facts li{padding:20px 12px;text-align:center;font-size:14px;line-height:1.5}
-.facts li+li{border-left:1px solid rgba(255,255,255,.22)}
+.facts li+li{border-left:1px solid var(--line)}
 .facts b{display:block;font-size:22px;font-weight:900}
 
 .trades{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
@@ -64,14 +69,14 @@ p{word-break:auto-phrase}
 .works p{font-size:14px;line-height:1.6;color:var(--sub)}
 .works .real{color:var(--forest);font-weight:900}
 
-.price{background:var(--snow)}
-.price .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 64px;align-items:center}
-.sum{margin-top:18px;font-weight:900;font-size:19px;line-height:1.3}
-.sum b{font-size:clamp(50px,6.6vw,76px);letter-spacing:-.02em}
-.incl{background:#fff;border-radius:10px;padding:10px 26px}
-.incl li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-weight:700}
-.incl li+li{border-top:1px solid var(--line)}
-.incl span{color:var(--sub);font-weight:500;text-align:right}
+.compare{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;margin-top:28px;align-items:stretch}
+.compare>div{padding:26px 28px;border:1px solid var(--line);border-radius:10px}
+.compare .ours{border:3px solid var(--forest);background:var(--snow)}
+.compare h3{font-size:17px;font-weight:700}
+.compare p:not(.sum){margin-top:10px;font-size:15px;color:var(--sub)}
+.sum{margin-top:8px;font-weight:900;font-size:17px;line-height:1.3}
+.sum b{font-size:clamp(34px,4vw,46px);letter-spacing:-.02em}
+.ours .sum b{font-size:clamp(46px,5.6vw,66px)}
 
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px}
 .steps li{counter-increment:s;padding-top:18px;border-top:4px solid var(--forest)}
@@ -86,9 +91,9 @@ p{word-break:auto-phrase}
 .who img{width:190px;height:190px;border-radius:50%}
 .who p{margin-top:14px;max-width:40em}
 .who a{display:inline-block;padding-block:8px}
-.who details{margin-top:14px}
-.who summary{padding-block:10px;font-weight:700;cursor:pointer}
-.who details li{font-size:14px;line-height:1.9}
+.who h3{margin-top:18px;font-size:17px}
+.prizes{margin-top:6px}
+.prizes li{font-size:15px;line-height:1.9}
 
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{padding:18px 0;font-weight:700;font-size:17px;line-height:1.6;cursor:pointer}
@@ -126,14 +131,17 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
   .stage{gap:8px}
   .stage .play::after{right:6px;top:6px;transform:scale(.85)}
   .hero-act .btn{width:100%}
-  .facts ul{grid-template-columns:1fr 1fr}
-  .facts li{padding:14px 8px}
-  .facts li:nth-child(3){border-left:0}
-  .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
+  .facts li{padding:14px 4px;font-size:12.5px}
+  .facts b{font-size:17px}
+  .award{margin-top:14px;padding:12px 14px;gap:14px}
+  .award b{font-size:54px}
+  .award strong{font-size:16px}
+  .award span{font-size:13.5px}
+  .compare{grid-template-columns:1fr;gap:14px}
+  .compare>div{padding:20px 18px}
   .works{grid-template-columns:1fr 1fr;gap:22px 14px}
   .works h3{font-size:16px}
-  .price .wrap,.ask .wrap{grid-template-columns:1fr}
-  .incl{padding:6px 18px}
+  .ask .wrap{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:20px}
   .who .wrap{grid-template-columns:1fr;gap:18px}
   .who img{width:104px;height:104px}
@@ -149,14 +157,14 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 <body>
 <header class="head"><div class="wrap">
   <a class="brand" href="#top"><img src="../assets/su-san-icon.webp" alt="" width="38" height="38">Nagomi AI Studio</a>
-  <nav aria-label="主要メニュー"><a href="#works">作品</a><a href="#price">料金</a><a href="#flow">進め方</a><a class="btn" href="#ask">無料で相談する</a></nav>
+  <nav aria-label="主要メニュー"><a href="#works">作品</a><a href="#flow">進め方</a><a href="#who">受賞</a><a href="#price">料金</a><a class="btn" href="#ask">無料で相談する</a></nav>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
   <div class="hero-text">
     <h1>お店の写真から、15秒のPR動画をつくります。</h1>
-    <p>撮影も、企画の準備もいりません。北海道千歳市から、全国のお店・宿・商品に対応しています。</p>
+    <a class="award" href="#who"><b>17<small>件</small></b><span><strong>コンテスト受賞・入賞</strong>AI動画やデザインで、グランプリ1件、最優秀賞2件、優秀賞5件ほか</span></a>
   </div>
   <div class="stage" aria-label="作品を再生">
     <button class="play" data-v="nf3KxRh37Os" data-t="炭火・炉端料理店 YUKIBI" aria-label="飲食店PR YUKIBIを再生"><img src="../assets/work-yukibi.webp" alt="" width="405" height="720"></button>
@@ -165,12 +173,12 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
   </div>
   <div class="hero-act">
     <a class="btn" href="#ask">無料で相談する</a>
-    <small>相談と見積もりは無料です。金額を見てから、頼むかどうかを決められます。</small>
+    <small>相談と見積もりは無料です。撮影も、企画の準備もいりません。</small>
   </div>
 </div></section>
 
 <div class="facts"><ul class="wrap">
-  <li><b>3万円〜</b>15秒・税込</li><li><b>撮影なし</b>写真とロゴでOK</li><li><b>最短2週間</b>構成が決まってから</li><li><b>受賞17件</b>グランプリ1件ほか</li>
+  <li><b>撮影なし</b>写真とロゴでOK</li><li><b>最短2週間</b>構成確定から納品</li><li><b>全国対応</b>オンラインで相談</li>
 </ul></div>
 
 <section class="band" id="works"><div class="wrap">
@@ -190,28 +198,23 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
   </ul>
 </div></section>
 
-<section class="band price" id="price"><div class="wrap">
-  <div><h2>15秒の動画、1本の料金</h2><p class="sum"><b>3万円〜</b>（税込）</p><p class="lead">30秒・60秒は、内容をうかがってからお見積もりします。見積もりまで無料です。</p></div>
-  <ul class="incl"><li>企画・構成<span>一緒に考えます</span></li><li>BGM・テロップ<span>込み</span></li><li>修正<span>2回まで込み</span></li><li>納品<span>MP4（SNS・Webで使える形）</span></li></ul>
-</div></section>
-
 <section class="band" id="flow"><div class="wrap">
   <h2>相談と見積もりは無料です</h2>
   <ol class="steps">
     <li><h3>お店のことを送る</h3><p>店名と、ホームページかSNSのURLだけで始められます。</p><em>無料</em></li>
     <li><h3>構成と見積もりを見る</h3><p>どんな動画にするかと金額をご提案します。</p><em>無料・ここでやめてもOK</em></li>
-    <li><h3>動画を作る</h3><p>ご納得いただいてから制作を始めます。</p><em>15秒 3万円〜（税込）</em></li>
+    <li><h3>動画を作る</h3><p>ご納得いただいてから制作を始めます。</p><em>ここから有料</em></li>
     <li><h3>確認して受け取る</h3><p>完成前に見ていただき、修正してからお渡しします。</p><em>最短2週間</em></li>
   </ol>
 </div></section>
 
-<section class="band who"><div class="wrap">
+<section class="band who" id="who"><div class="wrap">
   <img src="../assets/su-san-icon.webp" alt="制作者すーさんの似顔絵キャラクター" width="190" height="190">
   <div><h2>つくる人：鈴木裕之（すーさん）</h2>
   <p>千歳市でカイロプラクターをしながら、AI動画を制作しています。人の話を聞くのが本業なので、まだ言葉になっていないお店の良さから、一緒に探せます。</p>
   <p><a href="https://www.flexclip.com/jp/campaign/hokkaido-tourism-video-challenge-2026.html" target="_blank" rel="noopener">2026北海道観光動画チャレンジ 特別協力・審査員</a></p>
-  <details><summary>主な受賞（全17件）</summary><ul>
-    <li>2025.11　Sozo美術館しらはまコンテスト グランプリ</li><li>2026.06　4K AI動画コンテスト 最優秀賞</li><li>2026.09　がんを知る日 in みなとみらい AI動画コンテスト 最優秀CM賞</li><li>2026.06　Lovart 実務デザインコンテスト 優秀賞</li><li>2026.12　2026AI私の漢字 ピックアップ賞</li></ul></details></div>
+  <h3>主な受賞（全17件）</h3><ul class="prizes">
+    <li>2025.11　Sozo美術館しらはまコンテスト グランプリ</li><li>2026.06　4K AI動画コンテスト 最優秀賞</li><li>2026.09　がんを知る日 in みなとみらい AI動画コンテスト 最優秀CM賞</li><li>2026.06　Lovart 実務デザインコンテスト 優秀賞</li><li>2026.12　2026AI私の漢字 ピックアップ賞</li></ul></div>
 </div></section>
 
 <section class="band faq"><div class="wrap">
@@ -221,6 +224,15 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
   <details><summary>AIの動画は、安っぽくなりませんか？</summary><p>伝える内容と見せる順番を先に固めてから作ります。完成前に必ず見ていただき、2回まで修正します。</p></details>
   <details><summary>できた動画は広告にも使えますか？</summary><p>使いたい場所をうかがい、利用範囲と著作権の扱いをご依頼前に確認して決めます。</p></details>
   <details><summary>北海道の外からも頼めますか？</summary><p>はい。打ち合わせはオンラインなので、全国から頼めます。</p></details>
+</div></section>
+
+<section class="band price" id="price"><div class="wrap">
+  <h2>料金の目安</h2>
+  <div class="compare">
+    <div><h3>制作会社に頼む場合</h3><p class="sum"><b>約28万円</b></p><p>商品・サービスのPR動画1本の中央値です。長さや撮影の有無はさまざまです。<br><a href="https://imitsu.jp/cost/movie/" target="_blank" rel="noopener">出典：PRONIアイミツ</a></p></div>
+    <div class="ours"><h3>Nagomi AI Studioの15秒動画</h3><p class="sum"><b>3万円〜</b>（税込）</p><p>撮影をせず、写真とAIで作るので、この価格にできます。企画、BGM、テロップ、2回までの修正を含みます。</p></div>
+  </div>
+  <p class="lead">30秒・60秒は、内容をうかがってからお見積もりします。見積もりまで無料です。</p>
 </div></section>
 
 <section class="band ask" id="ask"><div class="wrap">
