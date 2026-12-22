@@ -81,6 +81,12 @@ p{word-break:auto-phrase}
 .works h3{margin-top:12px;font-size:17px;font-weight:700;line-height:1.5}
 .works p{font-size:14px;line-height:1.6;color:var(--sub)}
 .works .real{color:var(--forest);font-weight:900}
+.won{margin-top:52px;font-size:24px;font-weight:900;line-height:1.4}
+.won+.works{margin-top:20px}
+.wide .play img{aspect-ratio:16/9;transform:scale(1.02)}
+.wide .play::after{top:auto;right:6px;bottom:6px;transform:scale(.85);transform-origin:100% 100%}
+.wide b{display:block;margin-top:12px;color:var(--forest);font-weight:900;font-size:17px;line-height:1.4}
+.wide h3{margin-top:2px;font-size:15px;word-break:auto-phrase}
 
 .compare{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;margin-top:28px;align-items:stretch}
 .compare>div{padding:26px 28px;border:1px solid var(--line);border-radius:10px}
@@ -142,6 +148,8 @@ footer nav a{padding-block:10px;font-weight:700}
 dialog{width:min(420px,100% - 24px);max-height:94dvh;padding:14px;border:0;border-radius:12px;background:var(--ink);color:#fff}
 dialog::backdrop{background:rgba(8,24,25,.82)}
 dialog iframe{display:block;width:100%;aspect-ratio:9/16;max-height:70dvh;border:0;border-radius:6px;background:#000}
+dialog.land{width:min(960px,100% - 24px)}
+dialog.land iframe{aspect-ratio:16/9}
 dialog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;line-height:1.4}
 dialog .x{min-width:72px;min-height:44px;border:0;background:none;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
 dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
@@ -166,6 +174,8 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
   .compare>div{padding:20px 18px}
   .works{grid-template-columns:1fr 1fr;gap:22px 14px}
   .works h3{font-size:16px}
+  .won{margin-top:40px;font-size:21px}
+  .wide h3{font-size:14px}
   .ask .wrap{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:20px}
   .who .wrap{grid-template-columns:1fr;gap:18px}
@@ -220,6 +230,13 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
     <li data-c="shop"><button class="play" data-v="y_1nlNqPuhk" aria-label="美容室を再生"><img src="./assets/portfolio-salon.webp" alt="" loading="lazy"></button><h3>美容室</h3><p>自主制作<br>来店から仕上がりまで</p></li>
     <li data-c="goods"><button class="play" data-v="XIrgadBk3dY" aria-label="キャンドルギフトを再生"><img src="./assets/portfolio-candle.webp" alt="" loading="lazy"></button><h3>キャンドルギフト</h3><p>自主制作<br>贈りものの灯りを見せる</p></li>
     <li data-c="goods"><button class="play" data-v="bysvxou0gu0" aria-label="ナイトセラムを再生"><img src="./assets/portfolio-yonagi.webp" alt="" loading="lazy"></button><h3>ナイトセラム</h3><p>自主制作<br>化粧品の質感と夜の時間</p></li>
+  </ul>
+  <h3 class="won" id="won">コンテストの受賞作品</h3>
+  <ul class="works wide">
+    <li><button class="play" data-v="fDWOk1KYzmw" aria-label="Sozo美術館しらはまコンテスト グランプリ作品を再生"><img src="./assets/portfolio-sozo.jpg" alt="" loading="lazy"></button><b>グランプリ</b><h3>Sozo美術館しらはまコンテスト</h3><p>2025年11月</p></li>
+    <li><button class="play" data-v="_4gfQ5oM2hg" data-land aria-label="Lovart 実務デザインコンテスト 優秀賞作品を再生"><img src="./assets/portfolio-lovart.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>Lovart 実務デザインコンテスト</h3><p>2026年6月</p></li>
+    <li><button class="play" data-v="-F3uJQILdcw" data-land aria-label="DomoAI 夏のクリエイティブチャレンジ 優秀賞作品を再生"><img src="./assets/portfolio-domoai-summer.jpg" alt="" loading="lazy"></button><b>優秀賞</b><h3>DomoAI 夏のクリエイティブチャレンジ</h3><p>2026年8月</p></li>
+    <li><button class="play" data-v="xV6AlIP2ku0" data-land aria-label="Seedance 2.5 One Shot Challenge 入賞作品を再生"><img src="./assets/portfolio-renoise-crop.webp" alt="" loading="lazy"></button><b>入賞</b><h3>Seedance 2.5 One Shot Challenge</h3><p>2026年8月</p></li>
   </ul>
 </div></section>
 
@@ -292,7 +309,7 @@ $$('.play').forEach(b=>b.onclick=()=>{
   const i=document.createElement('iframe');
   i.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1&rel=0`;
   i.allow='autoplay; encrypted-media; fullscreen';i.title=$('#vt').textContent;
-  $('#vf').replaceChildren(i);dlg.showModal();
+  $('#vf').replaceChildren(i);dlg.classList.toggle('land','land' in b.dataset);dlg.showModal();
 });
 dlg.addEventListener('close',()=>$('#vf').replaceChildren());
 $('.x').onclick=()=>dlg.close();
