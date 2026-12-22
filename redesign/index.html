@@ -149,7 +149,7 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 <body>
 <header class="head"><div class="wrap">
   <a class="brand" href="#top"><img src="../assets/su-san-icon.webp" alt="" width="38" height="38">Nagomi AI Studio</a>
-  <nav aria-label="主要メニュー"><a href="#works">作品</a><a href="#price">料金</a><a href="#flow">進め方</a><a class="btn" href="#ask">無料で見本を頼む</a></nav>
+  <nav aria-label="主要メニュー"><a href="#works">作品</a><a href="#price">料金</a><a href="#flow">進め方</a><a class="btn" href="#ask">無料で相談する</a></nav>
 </div></header>
 
 <main id="top">
@@ -164,8 +164,8 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
     <button class="play" data-v="7ENKh6PvxFY" data-t="ニセコ・コンドミニアム" aria-label="宿泊施設PR ニセコ・コンドミニアムを再生"><img src="../assets/work-niseko-condo.webp" alt="" width="405" height="720"></button>
   </div>
   <div class="hero-act">
-    <a class="btn" href="#ask">無料で10秒の見本を頼む</a>
-    <small>毎月3社まで。見本を見てから、頼むかどうかを決められます。</small>
+    <a class="btn" href="#ask">無料で相談する</a>
+    <small>相談と見積もりは無料です。金額を見てから、頼むかどうかを決められます。</small>
   </div>
 </div></section>
 
@@ -196,11 +196,11 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 </div></section>
 
 <section class="band" id="flow"><div class="wrap">
-  <h2>最初の2つは無料です</h2>
+  <h2>相談と見積もりは無料です</h2>
   <ol class="steps">
     <li><h3>お店のことを送る</h3><p>店名と、ホームページかSNSのURLだけで始められます。</p><em>無料</em></li>
-    <li><h3>10秒の見本を見る</h3><p>お店に合わせた短い見本を作ってお送りします。</p><em>無料・ここでやめてもOK</em></li>
-    <li><h3>15秒の本番を作る</h3><p>構成と金額にご納得いただいてから制作します。</p><em>3万円〜（税込）</em></li>
+    <li><h3>構成と見積もりを見る</h3><p>どんな動画にするかと金額をご提案します。</p><em>無料・ここでやめてもOK</em></li>
+    <li><h3>動画を作る</h3><p>ご納得いただいてから制作を始めます。</p><em>15秒 3万円〜（税込）</em></li>
     <li><h3>確認して受け取る</h3><p>完成前に見ていただき、修正してからお渡しします。</p><em>最短2週間</em></li>
   </ol>
 </div></section>
@@ -224,7 +224,7 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 </div></section>
 
 <section class="band ask" id="ask"><div class="wrap">
-  <div><h2>10秒の見本を、無料でお作りします</h2><p class="lead">書くのは3つだけです。2営業日以内にメールでお返事します。動画の相談だけでも、ここから送れます。</p>
+  <div><h2>お店のことを、聞かせてください</h2><p class="lead">書くのは3つだけです。2営業日以内にメールでお返事します。何を作るか決まっていなくても大丈夫です。</p>
   <p class="other">書くのが手間なときは<br><a href="https://x.com/su_nagomi" target="_blank" rel="noopener">XのDMで送る</a><a href="mailto:smilenagomi43@gmail.com">メールで送る</a></p></div>
   <form id="f">
     <label>お店・会社の名前<input name="n" required autocomplete="organization"></label>
@@ -237,8 +237,8 @@ dialog .btn{margin-top:12px;min-height:52px;font-size:16px}
 </div></section>
 </main>
 <footer>Nagomi AI Studio</footer>
-<div class="bar off"><a class="btn" href="#ask">無料で10秒の見本を頼む</a></div>
-<dialog aria-labelledby="vt"><div class="row"><span id="vt"></span><button class="x">閉じる</button></div><div id="vf"></div><a class="btn" href="#ask">こんな動画の見本を無料で頼む</a></dialog>
+<div class="bar off"><a class="btn" href="#ask">無料で相談する</a></div>
+<dialog aria-labelledby="vt"><div class="row"><span id="vt"></span><button class="x">閉じる</button></div><div id="vf"></div><a class="btn" href="#ask">こんな動画を無料で相談する</a></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const dlg=$('dialog');
@@ -264,7 +264,7 @@ let text='';
 $('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
   text=`お店・会社の名前：${d.get('n')}\nURL：${d.get('u')}\n動画で見せたいもの：${d.get('w')||'まだ決まっていない'}\n`;
   $('#done').hidden=false;
-  location.href='mailto:smilenagomi43@gmail.com?subject='+encodeURIComponent('10秒の見本の依頼')+'&body='+encodeURIComponent(text);
+  location.href='mailto:smilenagomi43@gmail.com?subject='+encodeURIComponent('PR動画の相談')+'&body='+encodeURIComponent(text);
 };
 $('#copy').onclick=async e=>{await navigator.clipboard.writeText(text);e.target.textContent='コピーしました'};
 </script>
