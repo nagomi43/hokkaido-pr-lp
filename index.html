@@ -340,14 +340,15 @@ const MAIL='smilenagomi43@gmail.com';
 if(ENDPOINT)$('.trial').remove();
 let widget=null;
 window.robotReady=()=>{widget=turnstile.render('#robot',{sitekey:SITEKEY,language:'ja',size:'flexible'})};
-const fail=m=>{$('#err').textContent=m;$('#err').hidden=false;if(widget!==null)turnstile.reset(widget)};
+const show=m=>{$('#err').textContent=m;$('#err').hidden=false};
+const fail=m=>{show(m);if(widget!==null)turnstile.reset(widget)};
 $('#f').onsubmit=async e=>{
   e.preventDefault();$('#err').hidden=true;
   const b=$('#f .btn'),d=Object.fromEntries(new FormData(e.target));
   let result={ok:true,confirmed:true};
   if(ENDPOINT){
     const token=widget!==null&&turnstile.getResponse(widget);
-    if(!token)return fail(`ロボットでないことの確認が終わっていません。少し待ってからもう一度押すか、${MAIL} へメールでお送りください。`);
+    if(!token)return show(`ロボットでないことの確認が終わっていません。「私はロボットではありません」のチェック欄が出ていたら押して、もう一度送ってください。出ていなければ、少し待ってから送ってください。うまくいかないときは、${MAIL} へメールでお送りください。`);
     b.disabled=true;b.textContent='送っています';
     try{
       // text/plain で送ると、ブラウザの事前確認（CORS）なしで Apps Script に届く
